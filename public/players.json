@@ -1,11 +1,11 @@
 {
   "Chennai Super Kings": {
     "team_short": "CSK",
-    "captain": "MS Dhoni",
+    "captain": "Ruturaj Gaikwad",
     "players": [
       { "id": "p001", "name": "MS Dhoni",            "role": "Wicketkeeper",  "image": "/cricket/MS Dhoni.jpg",            "stats": { "matches": 264, "totalRuns": 5243, "highestScore": 84,  "battingAverage": 39.13, "wickets": 0,   "economy": null, "strikeRate": 137.54 } },
       { "id": "p002", "name": "Ruturaj Gaikwad",     "role": "Batsman",       "image": "/cricket/Ruturaj Gaikwad.jpg",     "stats": { "matches": 66,  "totalRuns": 2380, "highestScore": 101, "battingAverage": 41.05, "wickets": 0,   "economy": null, "strikeRate": 135.52 } },
-      { "id": "p003", "name": "Ravindra Jadeja",     "role": "All-Rounder",   "image": "/cricket/Ravindra Jadeja.jpg",     "stats": { "matches": 240, "totalRuns": 2959, "highestScore": 62,  "battingAverage": 26.42, "wickets": 160, "economy": null, "strikeRate": 129.62 } },
+      { "id": "p067", "name": "Sanju Samson",       "role": "Wicketkeeper", "image": "/cricket/Sanju Samson.jpg",        "stats": { "matches": 167, "totalRuns": 4419, "highestScore": 119, "battingAverage": 30.68, "wickets": 0,  "economy": null, "strikeRate": 138.96 } },
       { "id": "p004", "name": "Ravichandran Ashwin", "role": "Bowler",        "image": "/cricket/RAVICHANDRANASHWIN.jpg",  "stats": { "matches": 197, "totalRuns": 739,  "highestScore": 50,  "battingAverage": 15.39, "wickets": 171, "economy": null, "strikeRate": 118.05 } },
       { "id": "p005", "name": "Shivam Dube",         "role": "All-Rounder",   "image": "/cricket/Shivam Dube.jpg",         "stats": { "matches": 65,  "totalRuns": 1348, "highestScore": 95,  "battingAverage": 28.68, "wickets": 4,   "economy": null, "strikeRate": 142.02 } },
       { "id": "p006", "name": "Devon Conway",        "role": "Wicketkeeper",  "image": "/cricket/Devon Conway.jpg",        "stats": { "matches": 23,  "totalRuns": 924,  "highestScore": 92,  "battingAverage": 46.20, "wickets": 0,   "economy": null, "strikeRate": 141.77 } },
@@ -109,9 +109,9 @@
 
   "Rajasthan Royals": {
     "team_short": "RR",
-    "captain": "Sanju Samson",
+    "captain": "Riyan Parag",
     "players": [
-      { "id": "p067", "name": "Sanju Samson",       "role": "Wicketkeeper", "image": "/cricket/Sanju Samson.jpg",        "stats": { "matches": 167, "totalRuns": 4419, "highestScore": 119, "battingAverage": 30.68, "wickets": 0,  "economy": null, "strikeRate": 138.96 } },
+      { "id": "p003", "name": "Ravindra Jadeja",     "role": "All-Rounder",   "image": "/cricket/Ravindra Jadeja.jpg",     "stats": { "matches": 240, "totalRuns": 2959, "highestScore": 62,  "battingAverage": 26.42, "wickets": 160, "economy": null, "strikeRate": 129.62 } },
       { "id": "p068", "name": "Yashasvi Jaiswal",   "role": "Batsman",      "image": "/cricket/Yashasvi Jaiswal.jpg",    "stats": { "matches": 52,  "totalRuns": 1607, "highestScore": 124, "battingAverage": 32.14, "wickets": 0,  "economy": null, "strikeRate": 148.73 } },
       { "id": "p069", "name": "Riyan Parag",        "role": "All-Rounder",  "image": "/cricket/Riyan Parag.jpg",         "stats": { "matches": 70,  "totalRuns": 1173, "highestScore": 84,  "battingAverage": 26.07, "wickets": 4,  "economy": null, "strikeRate": 135.20 } },
       { "id": "p070", "name": "Dhruv Jurel",        "role": "Wicketkeeper", "image": "/cricket/Dhruv Jurel.jpg",         "stats": { "matches": 27,  "totalRuns": 447,  "highestScore": 70,  "battingAverage": 31.92, "wickets": 0,  "economy": null, "strikeRate": 151.02 } },

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation' // Added for navigation
 
 // ── Team colour map ──────────────────────────────────────────────────────────
 const TEAM_COLORS: Record<string, { primary: string; accent: string }> = {
@@ -44,7 +45,6 @@ export interface Player {
   stats: PlayerStats
 }
 
-// ── Helper: flatten grouped players.json ─────────────────────────────────────
 async function fetchPlayerByName(name: string): Promise<Player | null> {
   const res = await fetch('/players.json')
   const data = await res.json()
@@ -61,14 +61,13 @@ async function fetchPlayerByName(name: string): Promise<Player | null> {
   return all.find((p) => p.name === name) ?? null
 }
 
-// ── Props: accept either a full player object OR just a name string ──────────
 interface PlayerCard3DProps {
   player?: Player
   name?: string
 }
 
-// ── Component ────────────────────────────────────────────────────────────────
 const PlayerCard3D = ({ player: playerProp, name }: PlayerCard3DProps) => {
+  const router = useRouter() // Initialize router
   const [player, setPlayer] = useState<Player | null>(playerProp ?? null)
   const [loading, setLoading] = useState(!playerProp)
 
@@ -78,7 +77,6 @@ const PlayerCard3D = ({ player: playerProp, name }: PlayerCard3DProps) => {
   const mouse      = useRef({ x: 0, y: 0 })
   const isHovered  = useRef(false)
 
-  // If only a name was passed, fetch the player data
   useEffect(() => {
     if (playerProp) {
       setPlayer(playerProp)
@@ -95,7 +93,6 @@ const PlayerCard3D = ({ player: playerProp, name }: PlayerCard3DProps) => {
 
   const colors = TEAM_COLORS[player?.teamShort ?? ''] ?? TEAM_COLORS['MI']
 
-  // ── 3D mouse effect ────────────────────────────────────────────────────────
   useEffect(() => {
     const card = cardRef.current
     const img  = imageRef.current
@@ -143,47 +140,35 @@ const PlayerCard3D = ({ player: playerProp, name }: PlayerCard3DProps) => {
     }
   }, [colors.accent, player])
 
-  // ── Loading / not found states ─────────────────────────────────────────────
   if (loading) {
-    return (
-      <div
-        className="w-72 rounded-2xl overflow-hidden animate-pulse"
-        style={{ background: '#111', height: '420px', border: '1px solid #222' }}
-      />
-    )
+    return <div className="w-72 rounded-2xl overflow-hidden animate-pulse" style={{ background: '#111', height: '420px', border: '1px solid #222' }} />
   }
 
   if (!player) {
     return (
-      <div
-        className="w-72 rounded-2xl flex items-center justify-center text-sm"
-        style={{ background: '#111', height: '420px', color: '#555', border: '1px solid #222' }}
-      >
+      <div className="w-72 rounded-2xl flex items-center justify-center text-sm" style={{ background: '#111', height: '420px', color: '#555', border: '1px solid #222' }}>
         Player not found
       </div>
     )
   }
 
   const { stats } = player
-
   const battingStats = [
     { label: 'Matches', value: stats.matches },
     { label: 'Runs',    value: stats.totalRuns.toLocaleString() },
     { label: 'Highest', value: stats.highestScore },
     { label: 'Avg',     value: stats.battingAverage },
   ]
-
   const bowlingStats = [
     { label: 'Wickets',  value: stats.wickets },
     { label: 'SR (bat)', value: stats.strikeRate },
     { label: 'Economy',  value: stats.economy ?? '—' },
   ]
 
-  // ── Render ─────────────────────────────────────────────────────────────────
   return (
     <div
       ref={cardRef}
-      className="w-72 rounded-2xl overflow-hidden cursor-pointer select-none"
+      className="w-72 rounded-2xl overflow-hidden cursor-pointer select-none relative" // Added relative here
       style={{
         background:  `linear-gradient(145deg, ${colors.primary} 0%, #0a0a0a 100%)`,
         border:      `1px solid ${colors.accent}30`,
@@ -191,6 +176,26 @@ const PlayerCard3D = ({ player: playerProp, name }: PlayerCard3DProps) => {
         willChange:  'transform',
       }}
     >
+      {/* ── Back Button ── */}
+      <button
+        onClick={(e) => {
+          e.stopPropagation(); // Prevents triggering any card-level click events
+          router.back();
+        }}
+        className="absolute top-3 left-3 z-20 flex items-center justify-center w-8 h-8 rounded-full transition-all active:scale-90"
+        style={{ 
+          background: 'rgba(0,0,0,0.4)', 
+          backdropFilter: 'blur(8px)',
+          border: `1px solid ${colors.accent}40`,
+          color: colors.accent
+        }}
+        aria-label="Go back"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
       {/* ── Image ── */}
       <div className="relative w-full h-60 overflow-hidden">
         <img
@@ -204,36 +209,13 @@ const PlayerCard3D = ({ player: playerProp, name }: PlayerCard3DProps) => {
               `https://ui-avatars.com/api/?name=${encodeURIComponent(player.name)}&size=280&background=1a1a1a&color=${colors.accent.replace('#', '')}&bold=true&font-size=0.35`
           }}
         />
-
-        {/* gradient overlay */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `linear-gradient(to top, ${colors.primary} 0%, ${colors.primary}99 25%, transparent 60%)`,
-          }}
-        />
-
-        {/* team badge */}
-        <div
-          className="absolute top-3 right-3 text-[10px] font-black px-2 py-0.5 rounded-full tracking-widest"
-          style={{ background: colors.accent, color: '#000' }}
-        >
+        <div className="absolute inset-0" style={{ background: `linear-gradient(to top, ${colors.primary} 0%, ${colors.primary}99 25%, transparent 60%)` }} />
+        <div className="absolute top-3 right-3 text-[10px] font-black px-2 py-0.5 rounded-full tracking-widest" style={{ background: colors.accent, color: '#000' }}>
           {player.teamShort}
         </div>
-
-        {/* name + role */}
         <div className="absolute bottom-3 left-4">
-          <h2 className="text-xl font-bold leading-tight" style={{ color: '#fff' }}>
-            {player.name}
-          </h2>
-          <span
-            className="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full"
-            style={{
-              background: `${colors.accent}22`,
-              color:       colors.accent,
-              border:      `1px solid ${colors.accent}44`,
-            }}
-          >
+          <h2 className="text-xl font-bold leading-tight" style={{ color: '#fff' }}>{player.name}</h2>
+          <span className="inline-flex items-center gap-1 mt-1 text-[10px] font-semibold px-2 py-0.5 rounded-full" style={{ background: `${colors.accent}22`, color: colors.accent, border: `1px solid ${colors.accent}44` }}>
             {ROLE_ICONS[player.role] ?? '🏏'} {player.role}
           </span>
         </div>
@@ -241,47 +223,29 @@ const PlayerCard3D = ({ player: playerProp, name }: PlayerCard3DProps) => {
 
       {/* ── Stats ── */}
       <div className="px-4 pt-4 pb-5 space-y-4">
-
-        {/* Batting */}
         <div>
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] mb-2" style={{ color: colors.accent }}>
-            Batting
-          </p>
+          <p className="text-[9px] font-black uppercase tracking-[0.2em] mb-2" style={{ color: colors.accent }}>Batting</p>
           <div className="grid grid-cols-4 gap-2">
             {battingStats.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-xl py-2 text-center"
-                style={{ background: `${colors.accent}12`, border: `1px solid ${colors.accent}25` }}
-              >
+              <div key={s.label} className="rounded-xl py-2 text-center" style={{ background: `${colors.accent}12`, border: `1px solid ${colors.accent}25` }}>
                 <div className="text-sm font-bold" style={{ color: colors.accent }}>{s.value}</div>
                 <div className="text-[9px] mt-0.5" style={{ color: '#888' }}>{s.label}</div>
               </div>
             ))}
           </div>
         </div>
-
         <div style={{ borderTop: `1px solid ${colors.accent}18` }} />
-
-        {/* Bowling */}
         <div>
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] mb-2" style={{ color: colors.accent }}>
-            Bowling / Rate
-          </p>
+          <p className="text-[9px] font-black uppercase tracking-[0.2em] mb-2" style={{ color: colors.accent }}>Bowling / Rate</p>
           <div className="grid grid-cols-3 gap-2">
             {bowlingStats.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-xl py-2 text-center"
-                style={{ background: `${colors.accent}12`, border: `1px solid ${colors.accent}25` }}
-              >
+              <div key={s.label} className="rounded-xl py-2 text-center" style={{ background: `${colors.accent}12`, border: `1px solid ${colors.accent}25` }}>
                 <div className="text-sm font-bold" style={{ color: colors.accent }}>{s.value}</div>
                 <div className="text-[9px] mt-0.5" style={{ color: '#888' }}>{s.label}</div>
               </div>
             ))}
           </div>
         </div>
-
       </div>
     </div>
   )
